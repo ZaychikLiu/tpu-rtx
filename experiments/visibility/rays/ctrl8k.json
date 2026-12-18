@@ -1,0 +1,526 @@
+[
+  {
+    "ok": true,
+    "wall_s": 164.44598538801074,
+    "budget_s": 360,
+    "stage_s": 345,
+    "devices_requested": 4,
+    "stages": [
+      {
+        "name": "8k-bvh",
+        "width": 7680,
+        "height": 4320,
+        "grid": 4096,
+        "layers": 1,
+        "spp": 0,
+        "bounces": 0,
+        "triangles": 33554432,
+        "pixels": 33177600,
+        "mode": "bvh",
+        "adapter_sha256": "29cfc115689976f6419820c27ac00278fd9668b8e1d88eb06ad77e4f47d9a959",
+        "jax": "0.10.2",
+        "numpy": "2.5.5",
+        "device_kind": "TPU v4",
+        "devices_used": 4,
+        "local_devices": 8,
+        "memory_before": [
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          }
+        ],
+        "build_upload_s": 74.35322701600671,
+        "gas_mib_per_device": 3088.254,
+        "leaves": 262144,
+        "l1": 4096,
+        "l2": 64,
+        "hlo": {
+          "host_callbacks": 0,
+          "dot_ops": 0,
+          "conv_ops": 0,
+          "while_ops": 0,
+          "gather_ops": 0,
+          "custom_calls": 0,
+          "hlo_lines": 180,
+          "send_recv_ops": 0
+        },
+        "lower_compile_s": 26.411506536998786,
+        "conditions": {
+          "high": {
+            "warmup_s": 1.7860197410045657,
+            "timed_s": [
+              1.7788131720008096,
+              1.7789114309998695,
+              1.77878228201007
+            ],
+            "median_s": 1.7788131720008096,
+            "repeat_ok": true,
+            "sha256": "d69d3a08d36a82932d839b9aab374d07180a0abe4af113246a62f342628a7d21",
+            "ray_queries_per_s": 37303074.34443138,
+            "oracle": {
+              "ok": true,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 0,
+              "hits": 16094005,
+              "multiple": 4013920,
+              "max_layers": 5,
+              "missed": 0,
+              "spurious": 0,
+              "occlusion_errors": 0,
+              "max_depth_error": 2.539981718907569e-05,
+              "depth_errors": 0,
+              "material_errors": 0,
+              "direction_max_error": 2.3164164307531987e-07,
+              "examples": [],
+              "top_columns": [],
+              "emitted": {
+                "checked": 0,
+                "still_wrong": 0
+              }
+            }
+          },
+          "low": {
+            "warmup_s": 1.3911783980001928,
+            "timed_s": [
+              1.3908439579972764,
+              1.390761898990604,
+              1.3908111070049927
+            ],
+            "median_s": 1.3908111070049927,
+            "repeat_ok": true,
+            "sha256": "7d2275235c225cb03d70e3401b9194c9ac35eb80be13a4e03815b87e82e741ac",
+            "ray_queries_per_s": 47709713.89701578,
+            "oracle": {
+              "ok": true,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 0,
+              "hits": 18828211,
+              "multiple": 15921204,
+              "max_layers": 5,
+              "missed": 0,
+              "spurious": 0,
+              "occlusion_errors": 0,
+              "max_depth_error": 2.262079076942314e-06,
+              "depth_errors": 0,
+              "material_errors": 0,
+              "direction_max_error": 1.2172291413703462e-07,
+              "examples": [],
+              "top_columns": [],
+              "emitted": {
+                "checked": 0,
+                "still_wrong": 0
+              }
+            }
+          },
+          "edge": {
+            "warmup_s": 1.311217636000947,
+            "timed_s": [
+              1.3110249059973285,
+              1.3106778049987042,
+              1.3108180670096772
+            ],
+            "median_s": 1.3108180670096772,
+            "repeat_ok": true,
+            "sha256": "e3af2b59fe44c97be4936cc20f8f8181e0aafb38c391eac8bf84d51dc2598796",
+            "ray_queries_per_s": 50621212.56184222,
+            "oracle": {
+              "ok": true,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 20,
+              "hits": 14587910,
+              "multiple": 14425438,
+              "max_layers": 9,
+              "missed": 0,
+              "spurious": 0,
+              "occlusion_errors": 0,
+              "max_depth_error": 5.503362565661973e-06,
+              "depth_errors": 0,
+              "material_errors": 20,
+              "direction_max_error": 5.2899241043125045e-08,
+              "examples": [
+                [
+                  4061,
+                  1666
+                ],
+                [
+                  4062,
+                  1666
+                ],
+                [
+                  4063,
+                  1666
+                ],
+                [
+                  4064,
+                  1666
+                ],
+                [
+                  4065,
+                  1666
+                ],
+                [
+                  4066,
+                  1666
+                ],
+                [
+                  4067,
+                  1666
+                ],
+                [
+                  4068,
+                  1666
+                ]
+              ],
+              "top_columns": [
+                [
+                  1666,
+                  20
+                ]
+              ],
+              "emitted": {
+                "checked": 20,
+                "still_wrong": 20
+              }
+            }
+          }
+        },
+        "memory_after": [
+          {
+            "bytes_in_use": 12122567168,
+            "peak_bytes_in_use": 14511354368,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 12122567168,
+            "peak_bytes_in_use": 14511354368,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 12122567168,
+            "peak_bytes_in_use": 14511354368,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 12122567168,
+            "peak_bytes_in_use": 14511354368,
+            "bytes_limit": 32745971712
+          }
+        ],
+        "status": "passed",
+        "peak_host_rss_kib": 25819240,
+        "returncode": 0,
+        "wall_s": 164.44594403800147
+      }
+    ],
+    "trial": "near_validation",
+    "camera_sha256": "c4af270f3bd1e0b8ee1e3ab2600dfb2e73b5855035b59c3455e6648935d8df5d"
+  },
+  {
+    "ok": false,
+    "wall_s": 161.9332940489985,
+    "budget_s": 360,
+    "stage_s": 345,
+    "devices_requested": 4,
+    "stages": [
+      {
+        "name": "8k-bvh",
+        "width": 7680,
+        "height": 4320,
+        "grid": 4096,
+        "layers": 1,
+        "spp": 0,
+        "bounces": 0,
+        "triangles": 33554432,
+        "pixels": 33177600,
+        "mode": "bvh",
+        "adapter_sha256": "29cfc115689976f6419820c27ac00278fd9668b8e1d88eb06ad77e4f47d9a959",
+        "jax": "0.10.2",
+        "numpy": "2.5.5",
+        "device_kind": "TPU v4",
+        "devices_used": 4,
+        "local_devices": 8,
+        "memory_before": [
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 13824,
+            "peak_bytes_in_use": 13824,
+            "bytes_limit": 32745971712
+          }
+        ],
+        "build_upload_s": 74.43257407700003,
+        "gas_mib_per_device": 3088.254,
+        "leaves": 262144,
+        "l1": 4096,
+        "l2": 64,
+        "hlo": {
+          "host_callbacks": 0,
+          "dot_ops": 0,
+          "conv_ops": 0,
+          "while_ops": 0,
+          "gather_ops": 0,
+          "custom_calls": 0,
+          "hlo_lines": 154,
+          "send_recv_ops": 0
+        },
+        "lower_compile_s": 25.36909740700503,
+        "conditions": {
+          "high": {
+            "warmup_s": 1.78544640999462,
+            "timed_s": [
+              1.7785546019877074,
+              1.7782798419939354,
+              1.778541211009724
+            ],
+            "median_s": 1.778541211009724,
+            "repeat_ok": true,
+            "sha256": "231b5d67c03ad270e11283114ad18e2093004a47b386eaece7c40693e101dcbc",
+            "ray_queries_per_s": 37308778.44676336,
+            "oracle": {
+              "ok": true,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 0,
+              "hits": 16094005,
+              "multiple": 4013920,
+              "max_layers": 5,
+              "missed": 0,
+              "spurious": 0,
+              "occlusion_errors": 0,
+              "max_depth_error": 4.540363942062697e-05,
+              "depth_errors": 0,
+              "material_errors": 0,
+              "direction_max_error": 3.7532454033595286e-08,
+              "examples": [],
+              "top_columns": [],
+              "emitted": {
+                "checked": 0,
+                "still_wrong": 0
+              }
+            }
+          },
+          "low": {
+            "warmup_s": 1.3907962719968054,
+            "timed_s": [
+              1.3905795229948126,
+              1.3905351320136106,
+              1.3904395630088402
+            ],
+            "median_s": 1.3905351320136106,
+            "repeat_ok": true,
+            "sha256": "a7c9298ca0080489792b75ef4eae067051ed692bc7ea5bd669e7892694c3d2d5",
+            "ray_queries_per_s": 47719182.68897827,
+            "oracle": {
+              "ok": false,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 6311,
+              "hits": 18828211,
+              "multiple": 15921204,
+              "max_layers": 5,
+              "missed": 1,
+              "spurious": 0,
+              "occlusion_errors": 1,
+              "max_depth_error": 120.51762884565048,
+              "depth_errors": 1,
+              "material_errors": 6311,
+              "direction_max_error": 4.819549992429728e-08,
+              "examples": [
+                [
+                  437,
+                  1759
+                ],
+                [
+                  525,
+                  3354
+                ],
+                [
+                  526,
+                  3354
+                ],
+                [
+                  527,
+                  3354
+                ],
+                [
+                  528,
+                  3354
+                ],
+                [
+                  529,
+                  3354
+                ],
+                [
+                  530,
+                  3354
+                ],
+                [
+                  531,
+                  3354
+                ]
+              ],
+              "top_columns": [
+                [
+                  3354,
+                  3222
+                ],
+                [
+                  3076,
+                  3088
+                ],
+                [
+                  1759,
+                  1
+                ]
+              ],
+              "emitted": {
+                "checked": 6311,
+                "still_wrong": 6311
+              }
+            }
+          },
+          "edge": {
+            "warmup_s": 1.3106771199963987,
+            "timed_s": [
+              1.3102692700049374,
+              1.3103728800051613,
+              1.310542588995304
+            ],
+            "median_s": 1.3103728800051613,
+            "repeat_ok": true,
+            "sha256": "4c99de0fdb8251354b95a2f693d42648dfa96f6843e0af49c2b2f86dbd8d437f",
+            "ray_queries_per_s": 50638410.64822605,
+            "oracle": {
+              "ok": true,
+              "tested": 33177600,
+              "allowed_failed_pixels": 3317,
+              "failed_pixels": 26,
+              "hits": 14587910,
+              "multiple": 14425438,
+              "max_layers": 9,
+              "missed": 0,
+              "spurious": 0,
+              "occlusion_errors": 0,
+              "max_depth_error": 0.14848627599088715,
+              "depth_errors": 1,
+              "material_errors": 25,
+              "direction_max_error": 3.133698173174437e-08,
+              "examples": [
+                [
+                  4055,
+                  1694
+                ],
+                [
+                  4056,
+                  1694
+                ],
+                [
+                  4057,
+                  1694
+                ],
+                [
+                  4058,
+                  1694
+                ],
+                [
+                  4059,
+                  1694
+                ],
+                [
+                  4061,
+                  1666
+                ],
+                [
+                  4062,
+                  1666
+                ],
+                [
+                  4063,
+                  1666
+                ]
+              ],
+              "top_columns": [
+                [
+                  1666,
+                  20
+                ],
+                [
+                  1694,
+                  5
+                ],
+                [
+                  1220,
+                  1
+                ]
+              ],
+              "emitted": {
+                "checked": 26,
+                "still_wrong": 5
+              }
+            }
+          }
+        },
+        "memory_after": [
+          {
+            "bytes_in_use": 11979512320,
+            "peak_bytes_in_use": 14368299520,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 11979512320,
+            "peak_bytes_in_use": 14368299520,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 11979512320,
+            "peak_bytes_in_use": 14368299520,
+            "bytes_limit": 32745971712
+          },
+          {
+            "bytes_in_use": 11979512320,
+            "peak_bytes_in_use": 14368299520,
+            "bytes_limit": 32745971712
+          }
+        ],
+        "status": "failed",
+        "peak_host_rss_kib": 25812428,
+        "returncode": 1,
+        "wall_s": 161.93325453800207
+      }
+    ],
+    "trial": "view_validation",
+    "camera_sha256": "f491801b7a1c35f43ec87537513b3961136c9ba367d909903dcf0e61667a4120"
+  }
+]

@@ -6,6 +6,8 @@
 
 TPU-RTX compiles physics stepping (`mujoco-mjx`), analytic ray casting, 64-ary `Wide-BVH-64` ray/path tracing, chunked-VMEM Gaussian splatting, and BF16 MXU denoising/relighting into a single zero-copy XLA HLO graph on Google Cloud TPU v5p (`host_callbacks = 0`, `send_recv_ops = 0`, `XLA gather_ops = 0`). Workloads scale from 1 chip (`95.74 GiB` HBM) to 4-chip hosts (`383 GiB` HBM) and 8-host 32-chip pods (`3.064 TB` HBM).
 
+[TPU v4 visibility experiments](experiments/visibility/) cover 4K and 8K triangle intersection errors, multi-camera occlusion and robot control under stale observations.
+
 ---
 
 ## Visual Preview

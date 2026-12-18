@@ -21,6 +21,7 @@ Thresholds locked in Phase 0 (2026-11-22) and NEVER relaxed thereafter:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from typing import Dict, Optional
@@ -117,6 +118,8 @@ def compute_msssim_batch(pred: np.ndarray, ref: np.ndarray) -> float:
     win = 5 if x.shape[1] >= 16 else 3
     scores.append(max(compute_ssim_batch(x, y, win_size=win), 1e-6) ** w)
     if x.shape[1] >= 32 and x.shape[2] >= 32:
+      h, w = (v - v % 2 for v in x.shape[1:3])
+      x, y = x[:, :h, :w], y[:, :h, :w]
       x = 0.25 * (x[:, 0::2, 0::2] + x[:, 0::2, 1::2] + x[:, 1::2, 0::2] + x[:, 1::2, 1::2])
       y = 0.25 * (y[:, 0::2, 0::2] + y[:, 0::2, 1::2] + y[:, 1::2, 0::2] + y[:, 1::2, 1::2])
   return float(np.prod(scores))
@@ -145,6 +148,14 @@ def sobel_edges(img_lum: np.ndarray) -> np.ndarray:
 
 def edge_localization_error_px(pred_rgb: np.ndarray, ref_rgb: np.ndarray, roi_mask: np.ndarray) -> float:
   """Mean nearest-edge distance (in pixels) between strong Sobel edges inside ROI."""
+  if roi_mask.shape != ref_rgb.shape[:-1] or pred_rgb.shape != ref_rgb.shape:
+    raise ValueError("Expected aligned RGB batches and ROI masks")
+  if not np.isin(roi_mask, [0, 1]).all():
+    raise ValueError("ROI must be binary")
+  roi_mask = roi_mask.astype(bool)
+  # A missing predicted edge has no nearest neighbor. Use a finite
+  # out-of-frame distance so strict JSON and downstream gates agree.
+  missing = float(np.hypot(*roi_mask.shape[1:]))
   ep = sobel_edges(luminance(pred_rgb))
   er = sobel_edges(luminance(ref_rgb))
   dists = []
@@ -156,13 +167,22 @@ def edge_localization_error_px(pred_rgb: np.ndarray, ref_rgb: np.ndarray, roi_ma
     thr_p = max(float(np.percentile(ep[i][m], 80)), 0.04)
     pr, pc = np.where(m & (er[i] >= thr_r))
     pp, pq = np.where(m & (ep[i] >= thr_p))
-    if len(pr) == 0 or len(pp) == 0:
+    if len(pr) == 0 and len(pp) == 0:
       continue
+    if len(pr) == 0 or len(pp) == 0:
+      return missing
     pts_r = np.stack([pr, pc], axis=-1)[:, None, :].astype(np.float32)
     pts_p = np.stack([pp, pq], axis=-1)[None, :, :].astype(np.float32)
-    dmat = np.sqrt(np.sum((pts_r - pts_p) ** 2, axis=-1))
-    dists.append(float(np.mean(np.min(dmat, axis=1))))
-  return float(np.mean(dists)) if dists else 0.0
+    # Bound temporary memory on large contact masks.
+    nearest = np.full(len(pr), np.inf, dtype=np.float32)
+    for start in range(0, len(pr), 256):
+      chunk = pts_r[start:start + 256]
+      dst = nearest[start:start + len(chunk)]
+      for offset in range(0, len(pp), 1024):
+        delta = chunk - pts_p[:, offset:offset + 1024]
+        np.minimum(dst, np.min(np.sum(delta ** 2, axis=-1), axis=1), out=dst)
+    dists.append(float(np.mean(np.sqrt(nearest))))
+  return float(np.mean(dists)) if dists else missing
 
 
 def evaluate_stage1(
@@ -179,10 +199,36 @@ def evaluate_stage1(
 ) -> Dict[str, object]:
   """Evaluate Stage 1 Exact metrics against locked thresholds."""
   th = STAGE1_THRESHOLDS[scene_name]
+  if (rgb_pred is None) != (rgb_ref is None) or (roi_mask is not None and rgb_pred is None):
+    raise ValueError("Incomplete RGB comparison")
+  shape = geom_ref.shape
+  if len(shape) != 3 or not all(shape):
+    raise ValueError("Expected nonempty (N,H,W) geometry")
+  for a in (geom_pred, depth_ref, depth_pred):
+    if a.shape != shape:
+      raise ValueError("Unaligned depth or geometry")
+  for a in (normal_pred, normal_ref, rgb_pred, rgb_ref):
+    if a is not None and (a.shape != shape + (3,) or not np.isfinite(a).all()):
+      raise ValueError("Invalid vector field")
+  for ids, depth in ((geom_ref, depth_ref), (geom_pred, depth_pred)):
+    if not np.issubdtype(ids.dtype, np.integer):
+      raise ValueError("Geometry labels must be integer IDs")
+    if not np.isfinite(depth[ids >= 0]).all():
+      raise ValueError("Nonfinite foreground depth")
+  if roi_mask is not None:
+    if roi_mask.shape != shape or not roi_mask.astype(bool).any(axis=(1, 2)).all():
+      raise ValueError("Each scored frame needs ROI evidence")
   valid = (geom_ref >= 0) & (geom_pred >= 0)
+  if not valid.any(axis=(1, 2)).all():
+    raise ValueError("Each scored frame needs overlapping foreground geometry")
   depth_mae = float(np.mean(np.abs(depth_pred[valid] - depth_ref[valid]))) if np.any(valid) else 999.0
 
   n_dot = np.sum(normal_pred[valid] * normal_ref[valid], axis=-1) if np.any(valid) else np.array([1.0])
+  if np.any(valid):
+    lengths = np.linalg.norm(normal_pred[valid], axis=-1) * np.linalg.norm(normal_ref[valid], axis=-1)
+    if np.any(lengths <= 1e-8) or not np.isfinite(lengths).all():
+      raise ValueError("Invalid surface normal")
+    n_dot = n_dot / lengths
   n_dot = np.clip(n_dot, -1.0, 1.0)
   normal_deg = float(np.mean(np.degrees(np.arccos(n_dot))))
   geom_match = float(np.mean(geom_pred == geom_ref))
@@ -194,6 +240,7 @@ def evaluate_stage1(
   )
   out: Dict[str, object] = {
       "scene": scene_name,
+      "scope": "geometry" if rgb_pred is None else ("rgb" if roi_mask is None else "full"),
       "depth_mae_m": depth_mae,
       "normal_deg": normal_deg,
       "geom_match": geom_match,
@@ -225,6 +272,18 @@ def evaluate_stage2_neural(
 ) -> Dict[str, object]:
   """Evaluate Stage 2 Neural shader on 64 held-out frames against locked gate."""
   th = STAGE2_THRESHOLDS
+  if rgb_ref.ndim != 4 or rgb_ref.shape[-1] != 3 or not all(rgb_ref.shape):
+    raise ValueError("Expected nonempty NHWC RGB batch")
+  for a in (rgb_pred, rgb_ref, rgb_stage1_baseline):
+    if a.shape != rgb_ref.shape or not np.isfinite(a).all():
+      raise ValueError("Invalid or unaligned image batch")
+  if geom_id.shape != rgb_ref.shape[:-1] or roi_mask.shape != geom_id.shape:
+    raise ValueError("Unaligned geometry or ROI")
+  if not np.isin(roi_mask, [0, 1]).all() or not np.issubdtype(geom_id.dtype, np.integer):
+    raise ValueError("Invalid ROI or geometry labels")
+  if box_geom_id < 0 or not finger_geom_ids or min(finger_geom_ids) < 0 or box_geom_id in finger_geom_ids:
+    raise ValueError("Invalid box/finger labels")
+  roi_mask = roi_mask.astype(bool)
   psnr_pred = compute_psnr(rgb_pred, rgb_ref)
   psnr_base = compute_psnr(rgb_stage1_baseline, rgb_ref)
   psnr_gain = psnr_pred - psnr_base
@@ -248,10 +307,12 @@ def evaluate_stage2_neural(
     err_b = np.abs(luminance(rgb_pred)[boundary_mask] - luminance(rgb_ref)[boundary_mask])
     occ_mismatch = float(np.mean(err_b > 0.12))
   else:
-    occ_mismatch = 0.0
+    occ_mismatch = None
 
   passed = (
-      psnr_pred >= th["psnr_min"]
+      occ_mismatch is not None
+      and bool(np.all(roi_mask.any(axis=(1, 2))))
+      and psnr_pred >= th["psnr_min"]
       and psnr_gain >= th["psnr_gain_min"]
       and ssim >= th["ssim_min"]
       and msssim >= th["msssim_min"]
@@ -271,9 +332,19 @@ def evaluate_stage2_neural(
       "roi_psnr_db": roi_psnr,
       "roi_edge_px": roi_edge_px,
       "roi_occ_mismatch": occ_mismatch,
+      "boundary_pixels": int(boundary_mask.sum()),
+      "frames": int(len(rgb_ref)),
       "passed": bool(passed),
       "thresholds": th,
   }
+
+
+def check_heldout_frames(rgb_ref: np.ndarray) -> None:
+  """Reject padded full submissions. This cannot verify split membership."""
+  if rgb_ref.ndim != 4 or len(rgb_ref) != 64:
+    raise ValueError("Full neural evaluation requires 64 held-out frames")
+  if len({hashlib.sha256(np.ascontiguousarray(x)).digest() for x in rgb_ref}) != 64:
+    raise ValueError("Identical reference frames cannot establish held-out coverage")
 
 
 def main():
@@ -286,6 +357,8 @@ def main():
 
   d = np.load(args.npz)
   if args.stage == "exact":
+    if not {"rgb_pred", "rgb_ref", "roi_mask"}.issubset(d.files):
+      ap.error("Full exact evaluation requires RGB and ROI evidence")
     res = evaluate_stage1(
         scene_name=args.scene,
         depth_pred=d["depth_pred"],
@@ -299,6 +372,7 @@ def main():
         roi_mask=d["roi_mask"] if "roi_mask" in d else None,
     )
   else:
+    check_heldout_frames(d["rgb_ref"])
     res = evaluate_stage2_neural(
         rgb_pred=d["rgb_pred"],
         rgb_ref=d["rgb_ref"],
@@ -309,10 +383,10 @@ def main():
         finger_geom_ids=tuple(int(x) for x in d["finger_geom_ids"]),
     )
 
-  print(json.dumps(res, indent=2))
+  print(json.dumps(res, indent=2, allow_nan=False))
   if args.out_json:
     with open(args.out_json, "w") as f:
-      json.dump(res, f, indent=2)
+      json.dump(res, f, indent=2, allow_nan=False)
   sys.exit(0 if res["passed"] else 1)
 
 

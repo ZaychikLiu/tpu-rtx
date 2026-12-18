@@ -1,6 +1,8 @@
 # Experiments Directory
 
-Each subdirectory under `experiments/` holds self-contained Google Cloud TPU v5p benchmark harnesses, verification scripts, and video capture workers. Directory names (`w0`–`w7`) are preserved verbatim for cross-module imports (`from experiments.w* import ...`).
+Each subdirectory under `experiments/` holds self-contained Google Cloud TPU benchmark harnesses, verification scripts, and video capture workers. Directory names (`w0`–`w7`) are preserved verbatim for cross-module imports (`from experiments.w* import ...`).
+
+The [visibility suite](visibility/) includes TPU v4 ray precision experiments and Meta-World robot control with paired shutter renders.
 
 ## 1. 32-Chip Pod Capstone & Video Capture
 

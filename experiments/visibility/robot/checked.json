@@ -1,0 +1,1022 @@
+[
+  {
+    "custom": true,
+    "seed": 27,
+    "episodes_per_policy": 50,
+    "counts": {
+      "checked": 48
+    },
+    "rows": [
+      {
+        "i": 0,
+        "j": 1,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 38,
+        "renders": 14,
+        "updates": 2
+      },
+      {
+        "i": 1,
+        "j": 13,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 25,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 2,
+        "j": 49,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 24,
+        "renders": 8,
+        "updates": 2
+      },
+      {
+        "i": 3,
+        "j": 37,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 26,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 4,
+        "j": 25,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 41,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 5,
+        "j": 10,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 6,
+        "j": 35,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 38,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 7,
+        "j": 47,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 32,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 8,
+        "j": 15,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 30,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 9,
+        "j": 49,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 38,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 10,
+        "j": 14,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 11,
+        "j": 30,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 12,
+        "j": 19,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 13,
+        "j": 0,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 42,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 14,
+        "j": 5,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 43,
+        "renders": 16,
+        "updates": 5
+      },
+      {
+        "i": 15,
+        "j": 11,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 36,
+        "renders": 12,
+        "updates": 3
+      },
+      {
+        "i": 16,
+        "j": 25,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 37,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 17,
+        "j": 38,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 18,
+        "j": 22,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 19,
+        "j": 48,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 20,
+        "j": 44,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 47,
+        "renders": 16,
+        "updates": 5
+      },
+      {
+        "i": 21,
+        "j": 49,
+        "switch": 13,
+        "policy": "checked",
+        "success": false,
+        "steps": 100,
+        "renders": 34,
+        "updates": 3
+      },
+      {
+        "i": 22,
+        "j": 49,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 24,
+        "renders": 8,
+        "updates": 3
+      },
+      {
+        "i": 23,
+        "j": 44,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 47,
+        "renders": 16,
+        "updates": 5
+      },
+      {
+        "i": 24,
+        "j": 0,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 41,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 25,
+        "j": 16,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 41,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 26,
+        "j": 8,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 37,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 27,
+        "j": 41,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 60,
+        "renders": 20,
+        "updates": 4
+      },
+      {
+        "i": 28,
+        "j": 13,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 29,
+        "j": 13,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 22,
+        "renders": 8,
+        "updates": 3
+      },
+      {
+        "i": 30,
+        "j": 49,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 25,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 31,
+        "j": 8,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 32,
+        "j": 23,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 43,
+        "renders": 16,
+        "updates": 4
+      },
+      {
+        "i": 33,
+        "j": 11,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 34,
+        "j": 48,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 29,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 35,
+        "j": 41,
+        "switch": 7,
+        "policy": "checked",
+        "success": false,
+        "steps": 100,
+        "renders": 34,
+        "updates": 3
+      },
+      {
+        "i": 36,
+        "j": 34,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 37,
+        "j": 1,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 36,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 38,
+        "j": 3,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 32,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 39,
+        "j": 4,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 41,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 40,
+        "j": 33,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 29,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 41,
+        "j": 45,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 32,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 42,
+        "j": 35,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 40,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 43,
+        "j": 42,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 44,
+        "j": 25,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 45,
+        "j": 41,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 3
+      },
+      {
+        "i": 46,
+        "j": 2,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 47,
+        "j": 42,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 48,
+        "j": 15,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 49,
+        "j": 2,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 5
+      }
+    ]
+  },
+  {
+    "custom": true,
+    "seed": 905,
+    "episodes_per_policy": 50,
+    "counts": {
+      "checked": 49
+    },
+    "rows": [
+      {
+        "i": 0,
+        "j": 33,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 35,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 1,
+        "j": 30,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 27,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 2,
+        "j": 25,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 34,
+        "renders": 12,
+        "updates": 3
+      },
+      {
+        "i": 3,
+        "j": 26,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 23,
+        "renders": 8,
+        "updates": 3
+      },
+      {
+        "i": 4,
+        "j": 27,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 27,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 5,
+        "j": 38,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 6,
+        "j": 11,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 7,
+        "j": 45,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 30,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 8,
+        "j": 45,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 26,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 9,
+        "j": 40,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 29,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 10,
+        "j": 9,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 86,
+        "renders": 30,
+        "updates": 4
+      },
+      {
+        "i": 11,
+        "j": 18,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 12,
+        "j": 29,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 13,
+        "j": 11,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 34,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 14,
+        "j": 20,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 15,
+        "j": 1,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 16,
+        "j": 6,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 41,
+        "renders": 14,
+        "updates": 3
+      },
+      {
+        "i": 17,
+        "j": 22,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 37,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 18,
+        "j": 0,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 35,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 19,
+        "j": 4,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 3
+      },
+      {
+        "i": 20,
+        "j": 18,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 32,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 21,
+        "j": 46,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 22,
+        "j": 35,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 42,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 23,
+        "j": 26,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 30,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 24,
+        "j": 41,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 37,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 25,
+        "j": 28,
+        "switch": 12,
+        "policy": "checked",
+        "success": true,
+        "steps": 33,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 26,
+        "j": 22,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 39,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 27,
+        "j": 4,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 26,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 28,
+        "j": 29,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 58,
+        "renders": 20,
+        "updates": 5
+      },
+      {
+        "i": 29,
+        "j": 8,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 36,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 30,
+        "j": 12,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 29,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 31,
+        "j": 8,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 35,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 32,
+        "j": 47,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 24,
+        "renders": 8,
+        "updates": 4
+      },
+      {
+        "i": 33,
+        "j": 24,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 36,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 34,
+        "j": 0,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 34,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 35,
+        "j": 34,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 49,
+        "renders": 18,
+        "updates": 4
+      },
+      {
+        "i": 36,
+        "j": 30,
+        "switch": 7,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 3
+      },
+      {
+        "i": 37,
+        "j": 47,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 25,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 38,
+        "j": 36,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 24,
+        "renders": 8,
+        "updates": 4
+      },
+      {
+        "i": 39,
+        "j": 48,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 40,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 40,
+        "j": 0,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 36,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 41,
+        "j": 8,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 38,
+        "renders": 14,
+        "updates": 5
+      },
+      {
+        "i": 42,
+        "j": 23,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 28,
+        "renders": 10,
+        "updates": 4
+      },
+      {
+        "i": 43,
+        "j": 18,
+        "switch": 8,
+        "policy": "checked",
+        "success": true,
+        "steps": 32,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 44,
+        "j": 10,
+        "switch": 10,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 5
+      },
+      {
+        "i": 45,
+        "j": 31,
+        "switch": 11,
+        "policy": "checked",
+        "success": true,
+        "steps": 35,
+        "renders": 12,
+        "updates": 4
+      },
+      {
+        "i": 46,
+        "j": 24,
+        "switch": 7,
+        "policy": "checked",
+        "success": false,
+        "steps": 100,
+        "renders": 34,
+        "updates": 3
+      },
+      {
+        "i": 47,
+        "j": 4,
+        "switch": 9,
+        "policy": "checked",
+        "success": true,
+        "steps": 31,
+        "renders": 12,
+        "updates": 3
+      },
+      {
+        "i": 48,
+        "j": 47,
+        "switch": 13,
+        "policy": "checked",
+        "success": true,
+        "steps": 38,
+        "renders": 14,
+        "updates": 4
+      },
+      {
+        "i": 49,
+        "j": 22,
+        "switch": 6,
+        "policy": "checked",
+        "success": true,
+        "steps": 37,
+        "renders": 14,
+        "updates": 5
+      }
+    ]
+  }
+]

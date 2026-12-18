@@ -6,6 +6,8 @@
 
 TPU-RTX 将物理仿真步进（`mujoco-mjx`）、解析原语光线投射、64 叉 `Wide-BVH-64` 光线/路径追踪、分块 VMEM 高斯溅射与 BF16 MXU 降噪重打光编译在同一张零拷贝 XLA 计算图内（`host_callbacks = 0`、`send_recv_ops = 0`、`XLA gather_ops = 0`），支持从单芯（`95.74 GiB` HBM）、单机 4 芯（`383 GiB` HBM）扩展至 8 机 32 芯 TPU v5p-64 集群（`3.064 TB` HBM）。
 
+[TPU v4 光追与仿真实验](experiments/visibility/)覆盖 4K、8K 三角形求交误差、多相机遮挡和机械臂在观测过期时的动作。
+
 ---
 
 ## 渲染预览
